@@ -629,18 +629,30 @@
     </div>
   </footer>
 
-  <script>
-    const logoFiles = ["logo.png", "aliko-logo.webp_2.png", "aliko-logo.webp.png", "logo.jpg", "logo.webp"];
-    (function renderLogos() {
-      const slots = document.querySelectorAll("[data-logo-slot]");
-      const tpl = document.getElementById("alikoLogoTemplate");
+  
+<script>
+(function renderLogos() {
+  const slots = document.querySelectorAll("[data-logo-slot]");
 
-      function fillWithSvg() {
-        slots.forEach((slot) => {
-          slot.innerHTML = "";
-          slot.appendChild(tpl.content.cloneNode(true));
-        });
-      }
+  slots.forEach((slot) => {
+    const img = document.createElement("img");
+
+    img.src = "./logo.png";
+    img.alt = "Aliko Language Academy";
+    img.style.display = "block";
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "contain";
+
+    img.onerror = () => {
+      console.error("Logo yüklenemedi:", img.src);
+    };
+
+    slot.innerHTML = "";
+    slot.appendChild(img);
+  });
+})();
+</script>
 
       fillWithSvg();
 
